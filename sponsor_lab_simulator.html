@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPONSOR Sodium Lab Simulator</title>
+<style>
+:root{--blue:#1677d2;--deep:#10549a;--pale:#eaf5ff;--ink:#18324b;--muted:#61778b;--line:#d7e7f5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f4faff,#e8f3ff);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#0876cf,#35a5e9);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:9px 0 0;opacity:.95}
+main{max-width:1050px;margin:22px auto;padding:0 15px 35px;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 25px #164a7610}
+.wide{grid-column:1/-1}h2{font-size:19px;margin:0 0 14px;color:var(--deep)}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.product{display:flex;gap:18px;align-items:center}.bottle{width:85px;height:190px;border-radius:22px 22px 18px 18px;background:linear-gradient(90deg,#d8f1ff,#fff 45%,#b8e4ff);border:3px solid #8cccf2;position:relative;flex-shrink:0;box-shadow:inset -9px 0 15px #178bd51c}
+.bottle:before{content:"";position:absolute;width:35px;height:19px;background:#1687d4;top:-18px;left:22px;border-radius:6px 6px 2px 2px}.bottle:after{content:"SPONSOR";position:absolute;top:67px;left:3px;right:3px;text-align:center;background:#1479c5;color:white;font-weight:bold;padding:10px 0;font-size:12px;letter-spacing:.5px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.stat{background:var(--pale);padding:12px;border-radius:12px}.stat b{display:block;font-size:20px;color:var(--deep);margin-top:4px}
+label{display:block;font-weight:bold;margin:12px 0 8px}input[type=range]{width:100%;accent-color:var(--blue)}.volume{font-size:30px;font-weight:bold;color:var(--deep)}.presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.presets button{border:1px solid #b9d9f2;background:#f4faff;color:var(--deep);padding:8px 12px;border-radius:20px;cursor:pointer}
+.result{background:#f2f9ff;border-radius:14px;padding:15px;margin-top:12px}.big{font-size:32px;font-weight:bold;color:var(--deep)}.bar{height:13px;background:#dbeaf7;border-radius:20px;overflow:hidden;margin:9px 0}.fill{height:100%;background:linear-gradient(90deg,#39a7e8,#116cc2);width:0%}
+.particles{min-height:135px;background:#eff8ff;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-content:center;justify-content:center;gap:9px;flex-wrap:wrap}
+ion{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;background:#cceaff;border:1px solid #5aaee8;color:#075da4;font-size:11px;font-weight:bold}
+.formula{font-family:ui-monospace,monospace;background:#f4f8fc;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--muted);padding:5px 15px 25px;font-size:13px}
+@media(max-width:700px){main{grid-template-columns:1fr}.wide{grid-column:auto}.product{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><h1>SPONSOR Sodium Lab</h1><p>Explore how the amount of sodium changes with the volume you drink</p></header>
+<main>
+<section class="card">
+<h2>Product information</h2>
+<div class="product"><div class="bottle" aria-label="Illustration of a SPONSOR bottle"></div><div><b>SPONSOR Original Flavour</b><p class="muted">Bottle volume: 325 mL<br>Label sodium: 270 mg per bottle</p></div></div>
+<div class="stats">
+<div class="stat"><span class="muted">Sodium</span><b>270 mg</b><small>per 325 mL</small></div>
+<div class="stat"><span class="muted">Sugar</span><b>19 g</b><small>per 325 mL</small></div>
+<div class="stat"><span class="muted">Potassium</span><b>55 mg</b><small>per 325 mL</small></div>
+<div class="stat"><span class="muted">Energy</span><b>70 kcal</b><small>per 325 mL</small></div>
+</div>
+</section>
+<section class="card">
+<h2>Volume simulator</h2>
+<div class="muted">Move the slider or choose a preset amount.</div>
+<label for="volume">Drink volume</label><div class="volume"><span id="volText">325</span> mL</div>
+<input id="volume" type="range" min="0" max="1300" step="5" value="325">
+<div class="presets"><button data-v="100">100 mL</button><button data-v="250">250 mL</button><button data-v="325">1 bottle</button><button data-v="650">650 mL</button><button data-v="1300">1,300 mL</button></div>
+<div class="result"><div class="muted">Sodium from this drink</div><div class="big"><span id="sodium">270</span> mg</div><div class="muted">Percentage of the 2,000 mg/day reference</div><div class="bar"><div class="fill" id="bar"></div></div><b id="percent">13.5%</b><div class="muted" id="remaining">1,730 mg below the reference value</div></div>
+</section>
+<section class="card">
+<h2>Concentration and calculation</h2>
+<p class="muted">The sodium concentration is calculated from the product label.</p>
+<div class="formula">270 mg ÷ 325 mL = 0.831 mg/mL</div>
+<p class="muted">Sodium (mg) = Volume (mL) × 270 ÷ 325</p>
+<p class="muted">At the selected volume:</p><b id="worked">325 × 270 ÷ 325 = 270 mg</b>
+</section>
+<section class="card">
+<h2>Illustrative Na⁺ particle view</h2>
+<p class="muted">The dots represent a simplified visual model. They are not the actual number of sodium ions in the drink.</p>
+<div class="particles" id="particles"></div>
+<p class="muted" id="particleNote">Illustrative particles increase as the selected volume increases.</p>
+</section>
+<section class="card wide">
+<h2>Health context</h2>
+<p>Sodium is an electrolyte that helps the body maintain fluid balance and supports normal nerve and muscle function. However, consuming too much sodium over time can contribute to high blood pressure and increase cardiovascular risk.</p>
+<p class="muted">The 2,000 mg figure is used here as a general reference for comparison, not an individualized daily limit for every teenager. Actual needs can vary. This calculation counts sodium from SPONSOR only, not from other foods or drinks.</p>
+</section>
+<section class="card wide">
+<h2>Assumptions and limitations</h2>
+<ul class="muted"><li>The calculation assumes the sodium amount is proportional to the volume consumed.</li><li>The label value used is 270 mg sodium per 325 mL bottle.</li><li>The percentage compares the drink's sodium with a 2,000 mg reference value.</li><li>The particle display is illustrative and is not a molecular-level simulation.</li></ul>
+</section>
+</main>
+<footer>Educational simulation • Check the product label for the most accurate information.</footer>
+<script>
+const slider=document.getElementById('volume');
+const fmt=n=>Number(n.toFixed(1)).toLocaleString('en-US',{maximumFractionDigits:1});
+function update(v){
+ v=Number(v);const sodium=v*270/325;const pct=sodium/2000*100;const dots=Math.round(v/1300*24);
+ document.getElementById('volText').textContent=v.toLocaleString('en-US');
+ document.getElementById('sodium').textContent=fmt(sodium);
+ document.getElementById('percent').textContent=fmt(pct)+'%';
+ document.getElementById('bar').style.width=Math.min(pct,100)+'%';
+ document.getElementById('remaining').textContent=fmt(Math.max(0,2000-sodium))+' mg below the 2,000 mg reference value';
+ document.getElementById('worked').textContent=`${v.toLocaleString('en-US')} × 270 ÷ 325 = ${fmt(sodium)} mg`;
+ const p=document.getElementById('particles');p.innerHTML='';
+ for(let i=0;i<dots;i++){const ion=document.createElement('ion');ion.textContent='Na⁺';p.appendChild(ion)}
+ document.getElementById('particleNote').textContent=`${dots} illustrative particles shown for ${v.toLocaleString('en-US')} mL. This is a visual scale only.`;
+}
+slider.addEventListener('input',e=>update(e.target.value));
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.v;update(slider.value)}));
+update(slider.value);
+</script>
+</body>
+</html>
